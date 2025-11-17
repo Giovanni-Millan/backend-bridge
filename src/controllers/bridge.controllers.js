@@ -350,70 +350,394 @@ export const EliminarAlumno=async (req,res)=>{
 }  
 
 //! ------------------------------------------------------------------------------------------------------------------------------------------------------------
-//CONSULTAR ALUMNOS POR SEMESTRE
+//CONSULTAR ALUMNOS POR CARRERA
+// 🏫 ESCOLARIZADAS
+export const ConsultarAlumnosSistemas = async (req, res) => {
+  try {
+    const [rows] = await pool.query(
+      "SELECT * FROM Alumnos WHERE carrera='Ingenieria En Sistemas Computacionales' AND cuatrimestre>0;"
+    );
+    res.json(rows);
+  } catch (error) {
+    console.log(error);
+  }
+};
 
-export const ConsultarAlumnosSistemas  = async(req,res)=>{
-	
-    try {
+export const ConsultarAlumnosDerecho = async (req, res) => {
+  try {
+    const [rows] = await pool.query(
+      "SELECT * FROM Alumnos WHERE carrera='Derecho' AND cuatrimestre>0;"
+    );
+    res.json(rows);
+  } catch (error) {
+    console.log(error);
+  }
+};
 
-        const [rows] = await pool.query("SELECT * FROM Alumnos Where carrera='Ingenieria en sistemas computacionales' AND cuatrimestre>0 ;")  /* AND cuatrimestre>0 */
-        res.json(rows);
+export const ConsultarAlumnosAdministracion = async (req, res) => {
+  try {
+    const [rows] = await pool.query(
+      "SELECT * FROM Alumnos WHERE carrera='Administración' AND cuatrimestre>0;"
+    );
+    res.json(rows);
+  } catch (error) {
+    console.log(error);
+  }
+};
 
-    } catch (error) {
-        console.log(error)
-        
-    }
-}
+export const ConsultarAlumnosPsicologia = async (req, res) => {
+  try {
+    const [rows] = await pool.query(
+      "SELECT * FROM Alumnos WHERE carrera='Psicologia' AND cuatrimestre>0;"
+    );
+    res.json(rows);
+  } catch (error) {
+    console.log(error);
+  }
+};
 
-export const ConsultarAlumnosDerecho  = async(req,res)=>{
-	
-    try {
-        const [rows] = await pool.query("SELECT * FROM Alumnos WHERE carrera = 'Derecho';")
-        res.json(rows);
-    } catch (error) {
-        console.log(error)
-       
-    }
-}
+export const ConsultarAlumnosPedagogia = async (req, res) => {
+  try {
+    const [rows] = await pool.query(
+      "SELECT * FROM Alumnos WHERE carrera='Pedagogia' AND cuatrimestre>0;"
+    );
+    res.json(rows);
+  } catch (error) {
+    console.log(error);
+  }
+};
 
-export const ConsultarAlumnosPedagogia  = async(req,res)=>{
-	
-    try {
+export const ConsultarAlumnosDeporte = async (req, res) => {
+  try {
+    const [rows] = await pool.query(
+      "SELECT * FROM Alumnos WHERE carrera='Ciencias del deporte y gestion deportiva' AND cuatrimestre>0;"
+    );
+    res.json(rows);
+  } catch (error) {
+    console.log(error);
+  }
+};
 
-        const [rows] = await pool.query("SELECT * FROM Alumnos WHERE carrera = 'pedagogía';")
-        res.json(rows);
+export const ConsultarAlumnosContaduria = async (req, res) => {
+  try {
+    const [rows] = await pool.query(
+      "SELECT * FROM Alumnos WHERE carrera='Contaduria' AND cuatrimestre>0;"
+    );
+    res.json(rows);
+  } catch (error) {
+    console.log(error);
+  }
+};
 
-    } catch (error) {
-        console.log(error)
-        
-    }
-}
+export const ConsultarAlumnosCriminologia = async (req, res) => {
+  try {
+    const [rows] = await pool.query(
+      "SELECT * FROM Alumnos WHERE carrera='Criminologia' AND cuatrimestre>0;"
+    );
+    res.json(rows);
+  } catch (error) {
+    console.log(error);
+  }
+};
 
-export const ConsultarAlumnosPsicologia  = async(req,res)=>{
-	
-    try {
+export const ConsultarAlumnosTrabajoSocial = async (req, res) => {
+  try {
+    const [rows] = await pool.query(
+      "SELECT * FROM Alumnos WHERE carrera='Trabajo social' AND cuatrimestre>0;"
+    );
+    res.json(rows);
+  } catch (error) {
+    console.log(error);
+  }
+};
 
-        const [rows] = await pool.query("SELECT * FROM Alumnos WHERE carrera = 'psicología';")
-        res.json(rows);
+export const ConsultarAlumnosIndustrial = async (req, res) => {
+  try {
+    const [rows] = await pool.query(
+      "SELECT * FROM Alumnos WHERE carrera='Ingenieria Industrial' AND cuatrimestre>0;"
+    );
+    res.json(rows);
+  } catch (error) {
+    console.log(error);
+  }
+};
 
-    } catch (error) {
-        console.log(error)
-        
-    }
-}
+// 📚 SABATINAS
+export const ConsultarAlumnosSistemasSabatino = async (req, res) => {
+  try {
+    const [rows] = await pool.query(
+      "SELECT * FROM Alumnos WHERE carrera='Ingenieria En Sistemas Computacionales - Sabatino' AND cuatrimestre>0;"
+    );
+    res.json(rows);
+  } catch (error) {
+    console.log(error);
+  }
+};
 
-export const ConsultarAlumnosAdministracion  = async(req,res)=>{
-	
-    try {
+export const ConsultarAlumnosDerechoSabatino = async (req, res) => {
+  try {
+    const [rows] = await pool.query("SELECT * FROM Alumnos WHERE carrera='Derecho - Sabatino' AND cuatrimestre>0;");
+    res.json(rows);
+  } catch (error) {
+    console.log(error);
+  }
+};
 
-        const [rows] = await pool.query("SELECT * FROM Alumnos WHERE carrera = 'Administracion';")
-        res.json(rows);
+export const ConsultarAlumnosAdministracionSabatino = async (req, res) => {
+  try {
+    const [rows] = await pool.query("SELECT * FROM Alumnos WHERE carrera='Administración - Sabatino' AND cuatrimestre>0;");
+    res.json(rows);
+  } catch (error) {
+    console.log(error);
+  }
+};
 
-    } catch (error) {
-        console.log(error)
-        
-    }
-}
+export const ConsultarAlumnosPsicologiaSabatino = async (req, res) => {
+  try {
+    const [rows] = await pool.query("SELECT * FROM Alumnos WHERE carrera='Psicologia - Sabatino' AND cuatrimestre>0;");
+    res.json(rows);
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const ConsultarAlumnosPedagogiaSabatino = async (req, res) => {
+  try {
+    const [rows] = await pool.query("SELECT * FROM Alumnos WHERE carrera='Pedagogia - Sabatino' AND cuatrimestre>0;");
+    res.json(rows);
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const ConsultarAlumnosDeporteSabatino = async (req, res) => {
+  try {
+    const [rows] = await pool.query("SELECT * FROM Alumnos WHERE carrera='Ciencias del deporte y gestion deportiva - Sabatino' AND cuatrimestre>0;");
+    res.json(rows);
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const ConsultarAlumnosContaduriaSabatino = async (req, res) => {
+  try {
+    const [rows] = await pool.query("SELECT * FROM Alumnos WHERE carrera='Contaduria - Sabatino' AND cuatrimestre>0;");
+    res.json(rows);
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const ConsultarAlumnosCriminologiaSabatino = async (req, res) => {
+  try {
+    const [rows] = await pool.query("SELECT * FROM Alumnos WHERE carrera='Criminologia - Sabatino' AND cuatrimestre>0;");
+    res.json(rows);
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const ConsultarAlumnosTrabajoSocialSabatino = async (req, res) => {
+  try {
+    const [rows] = await pool.query("SELECT * FROM Alumnos WHERE carrera='Trabajo social - Sabatino' AND cuatrimestre>0;");
+    res.json(rows);
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const ConsultarAlumnosIndustrialSabatino = async (req, res) => {
+  try {
+    const [rows] = await pool.query("SELECT * FROM Alumnos WHERE carrera='Ingenieria Industrial - Sabatino' AND cuatrimestre>0;");
+    res.json(rows);
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+// ☀️ DOMINICALES
+export const ConsultarAlumnosSistemasDominical = async (req, res) => {
+  try {
+    const [rows] = await pool.query("SELECT * FROM Alumnos WHERE carrera='Ingenieria En Sistemas Computacionales - Dominical' AND cuatrimestre>0;");
+    res.json(rows);
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const ConsultarAlumnosDerechoDominical = async (req, res) => {
+  try {
+    const [rows] = await pool.query("SELECT * FROM Alumnos WHERE carrera='Derecho - Dominical' AND cuatrimestre>0;");
+    res.json(rows);
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const ConsultarAlumnosAdministracionDominical = async (req, res) => {
+  try {
+    const [rows] = await pool.query("SELECT * FROM Alumnos WHERE carrera='Administración - Dominical' AND cuatrimestre>0;");
+    res.json(rows);
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const ConsultarAlumnosPsicologiaDominical = async (req, res) => {
+  try {
+    const [rows] = await pool.query("SELECT * FROM Alumnos WHERE carrera='Psicologia - Dominical' AND cuatrimestre>0;");
+    res.json(rows);
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const ConsultarAlumnosPedagogiaDominical = async (req, res) => {
+  try {
+    const [rows] = await pool.query("SELECT * FROM Alumnos WHERE carrera='Pedagogia - Dominical' AND cuatrimestre>0;");
+    res.json(rows);
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const ConsultarAlumnosDeporteDominical = async (req, res) => {
+  try {
+    const [rows] = await pool.query("SELECT * FROM Alumnos WHERE carrera='Ciencias del deporte y gestion deportiva - Dominical' AND cuatrimestre>0;");
+    res.json(rows);
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const ConsultarAlumnosContaduriaDominical = async (req, res) => {
+  try {
+    const [rows] = await pool.query("SELECT * FROM Alumnos WHERE carrera='Contaduria - Dominical' AND cuatrimestre>0;");
+    res.json(rows);
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const ConsultarAlumnosCriminologiaDominical = async (req, res) => {
+  try {
+    const [rows] = await pool.query("SELECT * FROM Alumnos WHERE carrera='Criminologia - Dominical' AND cuatrimestre>0;");
+    res.json(rows);
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const ConsultarAlumnosTrabajoSocialDominical = async (req, res) => {
+  try {
+    const [rows] = await pool.query("SELECT * FROM Alumnos WHERE carrera='Trabajo social - Dominical' AND cuatrimestre>0;");
+    res.json(rows);
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const ConsultarAlumnosIndustrialDominical = async (req, res) => {
+  try {
+    const [rows] = await pool.query("SELECT * FROM Alumnos WHERE carrera='Ingenieria Industrial - Dominical' AND cuatrimestre>0;");
+    res.json(rows);
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+// 💻 VIRTUALES
+export const ConsultarAlumnosSistemasVirtual = async (req, res) => {
+  try {
+    const [rows] = await pool.query("SELECT * FROM Alumnos WHERE carrera='Ingenieria En Sistemas Computacionales - Virtual' AND cuatrimestre>0;");
+    res.json(rows);
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const ConsultarAlumnosDerechoVirtual = async (req, res) => {
+  try {
+    const [rows] = await pool.query("SELECT * FROM Alumnos WHERE carrera='Derecho - Virtual' AND cuatrimestre>0;");
+    res.json(rows);
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const ConsultarAlumnosAdministracionVirtual = async (req, res) => {
+  try {
+    const [rows] = await pool.query("SELECT * FROM Alumnos WHERE carrera='Administración - Virtual' AND cuatrimestre>0;");
+    res.json(rows);
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const ConsultarAlumnosPsicologiaVirtual = async (req, res) => {
+  try {
+    const [rows] = await pool.query("SELECT * FROM Alumnos WHERE carrera='Psicologia - Virtual' AND cuatrimestre>0;");
+    res.json(rows);
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const ConsultarAlumnosPedagogiaVirtual = async (req, res) => {
+  try {
+    const [rows] = await pool.query("SELECT * FROM Alumnos WHERE carrera='Pedagogia - Virtual' AND cuatrimestre>0;");
+    res.json(rows);
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const ConsultarAlumnosDeporteVirtual = async (req, res) => {
+  try {
+    const [rows] = await pool.query("SELECT * FROM Alumnos WHERE carrera='Ciencias del deporte y gestion deportiva - Virtual' AND cuatrimestre>0;");
+    res.json(rows);
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const ConsultarAlumnosContaduriaVirtual = async (req, res) => {
+  try {
+    const [rows] = await pool.query("SELECT * FROM Alumnos WHERE carrera='Contaduria - Virtual' AND cuatrimestre>0;");
+    res.json(rows);
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const ConsultarAlumnosCriminologiaVirtual = async (req, res) => {
+  try {
+    const [rows] = await pool.query("SELECT * FROM Alumnos WHERE carrera='Criminologia - Virtual' AND cuatrimestre>0;");
+    res.json(rows);
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const ConsultarAlumnosTrabajoSocialVirtual = async (req, res) => {
+  try {
+    const [rows] = await pool.query("SELECT * FROM Alumnos WHERE carrera='Trabajo social - Virtual' AND cuatrimestre>0;");
+    res.json(rows);
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const ConsultarAlumnosIndustrialVirtual = async (req, res) => {
+  try {
+    const [rows] = await pool.query("SELECT * FROM Alumnos WHERE carrera='Ingenieria Industrial - Virtual' AND cuatrimestre>0;");
+    res.json(rows);
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+
 
 
 //Pendientes por cambiar nombre de funcion y ruta
