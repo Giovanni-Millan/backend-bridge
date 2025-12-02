@@ -263,13 +263,13 @@ export const ActualizarUsuarios = async (req, res) => {
       ]
     );
 
-    console.log("Resultado de la actualización:", result);
+    console.log("Resultado de la registrarzación:", result);
 
     if (result.affectedRows === 0) {
       return res.status(404).json({ message: "Alumno no encontrado" });
     }
 
-    res.json({ message: "Alumno actualizado correctamente" });
+    res.json({ message: "Alumno registrar caliszado correctamente" });
 
   } catch (error) {
     console.error("Error al actualizar el alumno:", error);
